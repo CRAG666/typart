@@ -49,6 +49,7 @@
   signal: signal("ecg"),
   snake: snake((..three, ..three)),
   split: split((([Train], 70), ([Test], 30))),
+  stages: stages((([Collect], [- Sensors]), [Clean], [Analyse], [Report])),
   stairs: stairs(three),
   stepper: stepper(three, current: 1),
   steps: steps(three),

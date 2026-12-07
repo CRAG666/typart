@@ -283,6 +283,42 @@ A process that wraps into rows, each row running the opposite way to the one abo
 | `item-height` | `3.4em` | Minimum box height; boxes grow to fit the tallest label. |
 | `gap` | `2em` | Space between boxes: one length, or an `(x, y)` pair. |
 
+### stages
+
+Titled blocks that fill the width, joined by thick block arrows and wrapping into rows like a snake: the stages of a method or a pipeline, each with its details. A block with a body reads from its top-left corner; a title alone is centred. `palette: (olive,)` gives every block one colour.
+
+```typst
+#stages[
+  / Collection:
+    - Storage technology
+    - Data types
+  / Cleaning:
+    - Missing values
+    - Outliers
+    - Transformations
+  / Analysis:
+    - Statistics
+    - Exploratory plots
+    - Predictions
+  / Interpretation:
+    - Recommended strategies
+    - Warning signs
+  / Communication:
+    - Reports
+    - Instructions
+]
+```
+
+![Titled blocks with bullet points joined by thick block arrows, wrapping into a second row that runs right to left](images/stages.png)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `items` | — | Titles, or `(title, body)` pairs, each with an optional trailing colour; `/ Title: body` in a list. |
+| `columns` | `3` | Blocks per row. |
+| `item-height` | `4em` | Minimum block height; blocks grow to fit the tallest. |
+| `gap` | `2em` | Space between blocks, which holds the arrows: one length, or an `(x, y)` pair. |
+| `inset` | `0.7em` | Padding inside each block. |
+
 ### stairs
 
 An ascending staircase joined by elbow arrows, for growth or maturity levels.

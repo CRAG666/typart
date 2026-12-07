@@ -12,7 +12,7 @@
 //                packet (bit fields)   timing   graph   pixels (image patch, kernel)
 //   Helpers      icon (Font Awesome glyph)   hstack (items in a centred row)
 //   List         steps   hlist   cards   swot   hexagons
-//   Process      flow   chevron   snake   stairs   timeline   vtimeline   stepper   gantt
+//   Process      flow   chevron   snake   stages   stairs   timeline   vtimeline   stepper   gantt
 //   Cycle        cycle   donut
 //   Hierarchy    hierarchy (1 level)   tree (multi-level)
 //   Relationship venn   target   radial   arrows (converging/diverging)   opposing   equation   gears
@@ -221,6 +221,20 @@
 /// - `theme`: Overrides of `default-theme`, e.g. `(accent: gray)`.
 /// - `style`: Any key of `default-theme` as a named argument, e.g. `accent: gray`, for this diagram only.
 #let snake(..args) = { import "snake.typ": snake; snake(..args) }
+
+/// Titled blocks that fill the width, joined by thick block arrows and wrapping into rows like a snake: stages of a method or a pipeline, each with its details.
+///
+/// Parameters:
+/// - `items`: Titles, or `(title, body)` pairs, each with an optional trailing color; `/ Title: body` in a list.
+/// - `columns`: Blocks per row.
+/// - `item-height`: Minimum block height; blocks grow to fit the tallest.
+/// - `gap`: Space between blocks, which holds the arrows: one length, or an `(x, y)` pair.
+/// - `inset`: Padding inside each block.
+/// - `text-size`: Size of the titles, relative to the surrounding text; bodies take the theme's `small` of it.
+/// - `width`: `auto` fills the container; a length or a ratio sets the width.
+/// - `theme`: Overrides of `default-theme`, e.g. `(accent: gray)`.
+/// - `style`: Any key of `default-theme` as a named argument, e.g. `accent: gray`, for this diagram only.
+#let stages(..args) = { import "stages.typ": stages; stages(..args) }
 
 /// An ascending staircase joined by elbow arrows, for growth or maturity levels.
 ///
@@ -885,7 +899,7 @@
     flowchart: flowchart, gantt: gantt, gauges: gauges, gears: gears, graph: graph, hexagons: hexagons, hierarchy: hierarchy,
     hlist: hlist, kfold: kfold, kpi: kpi, layers: layers, loop-ring: loop-ring, matrix: matrix, network: network,
     opposing: opposing, packet: packet, panels: panels, pill-steps: pill-steps, pixels: pixels, prisma: prisma, process: process, pyramid: pyramid,
-    radial: radial, rnn: rnn, sequence: sequence, signal: signal, snake: snake, split: split, stairs: stairs, stepper: stepper, steps: steps, swot: swot,
+    radial: radial, rnn: rnn, sequence: sequence, signal: signal, snake: snake, split: split, stages: stages, stairs: stairs, stepper: stepper, steps: steps, swot: swot,
     target: target, timeline: timeline, timing: timing, tree: tree, venn: venn, vtimeline: vtimeline, waffle: waffle, windows: windows,
   )
   let with-theme(widget) = (..args) => widget(..args, theme: theme.named() + args.named().at("theme", default: (:)))
